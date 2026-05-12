@@ -1,14 +1,18 @@
 {
   "name": "front-end-entrance-exam",
+  "homepage": "https://sdanilova4.github.io/web_technology/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "deploy":"gh-pages -d dist",
     "preview": "vite preview"
+  
   },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "vite": "^5.2.0"
   }
 }
