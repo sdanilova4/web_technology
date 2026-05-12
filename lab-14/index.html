@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/style.css"> 
+    <title>Резюме - Bento Grid</title>
+  </head>
+  <body>
+    <!-- Кнопка скачивания вне контейнера -->
+    <button id="download-btn" class="download-button">Скачать PDF</button>
+
+    <div id="app" class="resume-grid">
+      
+      <!-- Блок с фото и именем -->
+      <header class="card profile-card">
+         <img src="./img/327e102727f8803676f1e5a26c4e31dbaf5cba56.png" alt="Profile" class="profile-img">
+        <div class="profile-info">
+          <p>Hello 👋 I'm</p>
+          <h1 id="name" contenteditable="true">Karthik SR</h1>
+          <p id="role" contenteditable="true">UX/UI Designer</p>
+        </div>
+      </header>
+
+      <!-- Блок языков -->
+      <section class="card languages-card">
+        <h3>Languages</h3>
+      <div class="lang-content">
+      <p id="lang-line-1" contenteditable="true" spellcheck="false">English</p>
+      <p id="lang-line-2" contenteditable="true" spellcheck="false">Malayalam</p>
+      </section>
+
+      <section class="card education-card">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <h4 id="edu-title" contenteditable="true" spellcheck="false">University Name</h4>
+          <p id="edu-desc" contenteditable="true" spellcheck="false">Bachelor of Computer Science, 2020-2024</p>
+        </div>
+      </section>
+
+
+      <!-- Блок опыта (растягивается на несколько колонок) -->
+      <section class="card experience-card">
+        <h2>Experience</h2>
+        <div class="exp-item active">
+          <span class="date">Jun 2023 - Present</span>
+          <h4 id="job-1" contenteditable="true">Marketing Manager</h4>
+          <p id="desc-1" contenteditable="true">Strategy development and planning...</p>
+        </div>
+      </section>
+
+      <!-- Блок инструментов -->
+      <aside class="card tools-card">
+        <h3>Tools</h3>
+        <!-- Сюда будут добавляться новые инструменты -->
+        <div id="tools-list" class="tools-grid">
+          <span class="tool-tag" contenteditable="true">Figma</span>
+        </div>
+        
+        <!-- Кнопка добавления -->
+        <button id="add-tool-btn" class="add-btn">+ Добавить</button>
+      </aside>
+
+      <!-- Блок контактов (черный внизу) -->
+      <footer class="card contact-card">
+        <h2 contenteditable="true">Let's chat!</h2>
+        <p id="email" contenteditable="true">srkarthik.designscape@gmail.com</p>
+      </footer>
+
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
