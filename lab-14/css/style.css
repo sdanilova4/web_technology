@@ -1,18 +1,15 @@
-/*шрифты*/
 :root {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.5;
-  background-color: #ffffff; /* Светлый фон всей страницы */
+  background-color: #ffffff;
   color: #1a1a1a;
 }
-
 body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
 }
 
-/*Сетка*/
 #app {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -22,7 +19,6 @@ body {
   padding: 20px;
 }
 
-/*стили карточек*/
 .card {
   background-color: #f1f1f1; 
   border-radius: 32px;      
@@ -38,9 +34,6 @@ body {
   transform: translateY(-4px);
 }
 
-
-
-/*Блок профиля (фото и имя)*/
 .profile-card {
   grid-row: span 1;
 }
@@ -59,13 +52,11 @@ h1 {
   font-weight: 800;
 }
 
-/*карточка опыта*/
 .experience-card {
   background-color: #2ecc71 !important;
   color: white !important;
 }
 
-/*карточка контактов */
 .contact-card {
   background-color: #242424 !important;
   color: white !important;
@@ -100,7 +91,6 @@ h2, h3 {
   border-radius: 4px;
 }
 
-/*Material Wave*/
 .ripple {
   position: absolute;
   background: rgba(0, 0, 0, 0.1);
@@ -118,7 +108,6 @@ h2, h3 {
   to { transform: scale(400); opacity: 0; }
 }
 
-/*PDF*/
 .download-button {
   position: fixed;
   top: 20px;
@@ -136,7 +125,6 @@ h2, h3 {
 
 .download-button:hover { opacity: 0.8; }
 
-/*Адаптивность и печать*/
 @media (max-width: 768px) {
   #app { grid-template-columns: 1fr; }
 }
@@ -194,7 +182,6 @@ h2, h3 {
   font-size: 0.9rem;
   color: #666;
 }
-/* Контейнер волны (создается динамически в JS) */
 .ripple {
   position: absolute;
   background: rgba(255, 255, 255, 0.4);
@@ -210,8 +197,8 @@ h2, h3 {
 
 @keyframes ripple-animation {
   to {
-    transform: scale(4); /* Волна увеличивается в 4 раза */
-    opacity: 0;          /* И плавно исчезает */
+    transform: scale(4); 
+    opacity: 0;          
   }
 }
 .card {

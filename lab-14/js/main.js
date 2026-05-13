@@ -1,7 +1,6 @@
 import '../css/style.css';
 import profilePic from '../img/327e102727f8803676f1e5a26c4e31dbaf5cba56.png';
 
-// --- 1. Инициализация профиля ---
 // const header = document.querySelector('.profile-card');
 // if (header) {
 //   const img = document.createElement('img');
@@ -10,15 +9,13 @@ import profilePic from '../img/327e102727f8803676f1e5a26c4e31dbaf5cba56.png';
 //   header.prepend(img);
 // }
 
-// --- 2. Сохранение текстовых полей (contenteditable) ---
 const editables = document.querySelectorAll('[contenteditable="true"]');
 
 editables.forEach(el => {
-  // Загрузка
+
   const saved = localStorage.getItem(el.id);
   if (saved && el.id) el.innerText = saved;
 
-  // Сохранение и анимация цвета при вводе
   el.addEventListener('input', () => {
     if (el.id) localStorage.setItem(el.id, el.innerText);
     
@@ -28,7 +25,6 @@ editables.forEach(el => {
   });
 });
 
-// --- 3. Работа со списком инструментов (Tools) ---
 const toolsList = document.getElementById('tools-list');
 const addToolBtn = document.getElementById('add-tool-btn');
 
@@ -63,7 +59,6 @@ if (addToolBtn) {
   });
 }
 
-// --- 4. Эффект Material Wave (Ripple) ---
 document.addEventListener('mousedown', (e) => {
   const card = e.target.closest('.card');
   if (!card) return;
@@ -82,42 +77,34 @@ document.addEventListener('mousedown', (e) => {
   ripple.addEventListener('animationend', () => ripple.remove());
 });
 
-// --- 5. Скачивание PDF ---
 const downloadBtn = document.getElementById('download-btn');
 if (downloadBtn) {
   downloadBtn.addEventListener('click', () => window.print());
 }
 document.addEventListener('mousedown', function (e) {
-  // Ищем ближайшую карточку или кнопку, по которой кликнули
   const target = e.target.closest('.card') || e.target.closest('button');
   
   if (target) {
-    // Создаем элемент волны
     const ripple = document.createElement('span');
     ripple.classList.add('ripple');
     
-    // Вычисляем размеры и позицию
     const rect = target.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
     
     ripple.style.width = ripple.style.height = `${size}px`;
     
-    // Центрируем волну в месте клика
     const x = e.clientX - rect.left - size / 2;
     const y = e.clientY - rect.top - size / 2;
     
     ripple.style.left = `${x}px`;
     ripple.style.top = `${y}px`;
 
-    // Добавляем волну в элемент
     target.appendChild(ripple);
 
-    // Удаляем элемент после завершения анимации (через 600мс)
     ripple.addEventListener('animationend', () => {
       ripple.remove();
     });
   }
 });
 
-// Запуск загрузки инструментов
 loadTools();
